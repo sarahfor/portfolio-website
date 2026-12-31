@@ -5629,8 +5629,8 @@
         .aot-link { margin-top: 1.25rem; gap: .55rem; }
         .aot-link:focus-visible { outline: 3px solid #3778c2; outline-offset: 4px; }
 
-        .aot-films { min-width: 0; }
         .aot-trailer {
+            min-width: 0;
             position: relative;
             overflow: hidden;
             border-radius: 22px;
@@ -5638,8 +5638,6 @@
             box-shadow: var(--shadow-soft);
         }
 
-        .aot-trailer + .aot-trailer:not([hidden]) { margin-top: 1rem; }
-        .aot-trailer[hidden] + .aot-trailer { margin-top: 0; }
         .aot-trailer video {
             display: block;
             width: 100%;
@@ -5677,42 +5675,6 @@
         }
 
         .aot-play:is(:hover, :focus-visible) span { background: white; color: #3778c2; }
-
-        .aot-choices:not([hidden]) {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: .7rem;
-            margin-top: .85rem;
-        }
-
-        .aot-choices button {
-            display: flex;
-            align-items: center;
-            gap: .65rem;
-            padding: .45rem;
-            border-radius: 15px;
-            border: 1px solid var(--border-soft);
-            background: rgba(255,255,255,.72);
-            cursor: pointer;
-            text-align: left;
-            font-family: inherit;
-            font-weight: 600;
-            font-size: .86rem;
-            line-height: 1.25;
-            color: #162132;
-        }
-
-        .aot-choices button[aria-current="true"] { border-color: #93bce9; background: #edf5ff; }
-        .aot-choices button:hover { border-color: #3778c2; }
-        .aot-choices button:focus-visible { outline: 3px solid #3778c2; outline-offset: 2px; }
-        .aot-choices img { width: 27%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 9px; }
-        .aot-choices button:last-child img { object-position: 90% center; }
-        .aot-choices small { display: block; margin-top: .14rem; font-size: .75rem; font-weight: 500; color: var(--text-muted); }
-
-        @media (min-width: 801px) and (max-width: 1070px), (max-width: 540px) {
-            .aot-choices button { font-size: .8rem; gap: .5rem; }
-            .aot-choices img { width: 30%; aspect-ratio: 1; }
-        }
 
         @media (max-width: 800px) {
             .aot-layout { grid-template-columns: 1fr; gap: 1.4rem; }
@@ -6289,37 +6251,15 @@
                 <p><strong>Our mission</strong> is to understand best practices and methods for inspiring innovative, critical, and imaginative thinking to solve complex social issues.</p>
                 <a class="learning-library-link aot-link" target="_blank" rel="noopener noreferrer" href="https://app.milanote.com/1Kcpic1Ql1ZFbV/around-our-table-content-library?p=7WOV1iDR85f">Explore Discussion Database <span aria-hidden="true">→</span></a>
             </div>
-            <div class="aot-films" role="group" aria-label="Around our Table trailers">
-                <div class="aot-trailer">
-                    <video id="aot-video-1" controls playsinline preload="none" width="2048" height="1080"
-                           poster="around-our-table/ghostlight-1.jpg?v=3" src="around-our-table/ghostlight-1.mp4?v=3" aria-label="Building community">
-                        <track default kind="captions" label="English" srclang="en" src="around-our-table/ghostlight-1.vtt?v=3">
-                        <a href="around-our-table/ghostlight-1.mp4?v=3">Watch Building community</a>
-                    </video>
-                    <button class="aot-play" type="button" hidden aria-controls="aot-video-1" aria-label="Play Building community">
-                        <span class="learning-library-link"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 2.5v15l12-7.5z" fill="currentColor"/></svg>Watch trailer</span>
-                    </button>
-                </div>
-                <div class="aot-trailer">
-                    <video id="aot-video-2" controls playsinline preload="none" width="2048" height="1080"
-                           poster="around-our-table/ghostlight-2.jpg" src="around-our-table/ghostlight-2.mp4?v=2" aria-label="Feeling welcome">
-                        <track default kind="captions" label="English" srclang="en" src="around-our-table/ghostlight-2.vtt?v=2">
-                        <a href="around-our-table/ghostlight-2.mp4?v=2">Watch Feeling welcome</a>
-                    </video>
-                    <button class="aot-play" type="button" hidden aria-controls="aot-video-2" aria-label="Play Feeling welcome">
-                        <span class="learning-library-link"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 2.5v15l12-7.5z" fill="currentColor"/></svg>Watch trailer</span>
-                    </button>
-                </div>
-                <div class="aot-choices" role="group" aria-label="Play a trailer" hidden>
-                    <button type="button" aria-controls="aot-video-1" aria-label="Play Building community, 34 seconds">
-                        <img src="around-our-table/ghostlight-1.jpg?v=3" alt="" width="1280" height="675" loading="lazy">
-                        <span>Building community<small>0:34</small></span>
-                    </button>
-                    <button type="button" aria-controls="aot-video-2" aria-label="Play Feeling welcome, 29 seconds">
-                        <img src="around-our-table/ghostlight-2.jpg" alt="" width="1280" height="675" loading="lazy">
-                        <span>Feeling welcome<small>0:29</small></span>
-                    </button>
-                </div>
+            <div class="aot-trailer">
+                <video id="aot-video" controls playsinline preload="none" width="2048" height="1080"
+                       poster="around-our-table/ghostlight-2.jpg" src="around-our-table/combined.mp4" aria-label="Around our Table">
+                    <track default kind="captions" label="English" srclang="en" src="around-our-table/combined.vtt">
+                    <a href="around-our-table/combined.mp4">Watch Around our Table</a>
+                </video>
+                <button class="aot-play" type="button" hidden aria-controls="aot-video" aria-label="Play Around our Table">
+                    <span class="learning-library-link"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 2.5v15l12-7.5z" fill="currentColor"/></svg>Watch trailer</span>
+                </button>
             </div>
         </div>
     </section>
@@ -6339,40 +6279,21 @@
 
     <script>
         (() => {
-            const films = document.querySelector('.aot-films');
-            const choices = films.querySelector('.aot-choices');
-            const buttons = [...choices.querySelectorAll('button')];
-            const videos = [...films.querySelectorAll('video')];
-            if (!videos[0].canPlayType('video/mp4')) return;
+            const video = document.getElementById('aot-video');
+            const overlay = document.querySelector('.aot-play');
+            if (!video.canPlayType('video/mp4')) return;
 
-            function select(index) {
-                videos.forEach((video, i) => {
-                    const active = i === index;
-                    if (!active) video.pause();
-                    video.parentElement.hidden = !active;
-                    buttons[i].setAttribute('aria-current', String(active));
-                });
-            }
-
-            videos.forEach((video, index) => {
-                const overlay = video.parentElement.querySelector('.aot-play');
-                video.controls = false;
-                overlay.hidden = false;
-                function play() {
-                    select(index);
-                    overlay.hidden = true;
+            video.controls = false;
+            overlay.hidden = false;
+            overlay.addEventListener('click', () => {
+                overlay.hidden = true;
+                video.controls = true;
+                video.focus({ preventScroll: true });
+                video.play().catch(() => {
+                    // Leave native controls available for a manual retry.
                     video.controls = true;
-                    video.focus({ preventScroll: true });
-                    video.play().catch(() => {
-                        // Keep native controls available for a manual retry.
-                        video.controls = true;
-                    });
-                }
-                buttons[index].addEventListener('click', play);
-                overlay.addEventListener('click', play);
-            });
-            select(0);
-            choices.hidden = false;
+                });
+            }, { once: true });
         })();
 
         (() => {
