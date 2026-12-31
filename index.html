@@ -5590,59 +5590,35 @@
 
         /* Around our Table */
         #around-our-table {
-            background: white;
-            color: #121d21;
-            padding: clamp(42px, 5vw, 72px) var(--section-x);
-            font-family: "Helvetica Neue", Arial, sans-serif;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--section-break-tight) var(--section-x) var(--section-break);
         }
 
         .aot-layout {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: center;
-            gap: 8%;
-            max-width: 1152px;
-            margin: auto;
-        }
-
-        .aot-layout h2 {
-            margin-bottom: 32px;
-            font: bold clamp(40px, 4.65vw, 63px)/1.06 Georgia, "Times New Roman", serif;
-            letter-spacing: -.043em;
-            text-wrap: balance;
+            gap: clamp(1.75rem, 4vw, 4rem);
         }
 
         .aot-layout p {
-            font-size: clamp(18px, 1.45vw, 20px);
-            line-height: 1.57;
-            letter-spacing: -.014em;
+            margin-top: 1rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.62;
         }
 
-        .aot-layout p + p { margin-top: .95em; }
-
-        .aot-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
-            padding: 13px 24px;
-            border-radius: 50px;
-            background: #121d21;
-            color: white;
-            text-decoration: none;
-            font: 500 15px/1.55 "Helvetica Neue", Arial, sans-serif;
-        }
-
-        .aot-link:hover { background: #406479; }
-        .aot-link:focus-visible { outline: 3px solid #1c74a2; outline-offset: 5px; }
-        .aot-link span { font: 20px Arial, sans-serif; }
+        .aot-layout strong { color: var(--text-primary); }
+        .aot-link { margin-top: 1.25rem; gap: .55rem; }
+        .aot-link:focus-visible { outline: 3px solid #3778c2; outline-offset: 4px; }
 
         .aot-trailer {
             position: relative;
             overflow: hidden;
-            border-radius: 12px;
-            background: #121d21;
+            border-radius: 22px;
+            background: #162132;
+            box-shadow: var(--shadow-soft);
         }
 
         .aot-trailer video {
@@ -5669,27 +5645,18 @@
         }
 
         #play-trailer span {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 19px;
-            border-radius: 40px;
-            font-size: 15px;
-            font-weight: 600;
-            background: #e3f0f5;
+            gap: .5rem;
+            background: rgba(255, 255, 255, .95);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, .14);
         }
 
-        #play-trailer small { font-size: 14px; font-weight: 400; color: #406479; }
-        #play-trailer:is(:hover, :focus-visible) span { background: white; }
-
-        @media (max-width: 960px) {
-            .aot-layout { gap: 5%; }
-        }
+        #play-trailer small { font-size: .8rem; font-weight: 500; color: var(--text-muted); }
+        #play-trailer:is(:hover, :focus-visible) span { background: white; color: #3778c2; }
 
         @media (max-width: 800px) {
-            .aot-layout { grid-template-columns: 1fr; gap: 35px; }
-            .aot-layout h2 { font-size: clamp(32px, 9vw, 49px); margin-bottom: 23px; }
-            .aot-link { font-size: 14px; padding: 12px 18px; gap: 9px; }
+            .aot-layout { grid-template-columns: 1fr; gap: 1.4rem; }
+            .aot-layout p { font-size: .95rem; line-height: 1.56; }
+            .aot-trailer { border-radius: 18px; }
         }
     </style>
 </head>
@@ -6075,10 +6042,10 @@
     <section id="around-our-table" aria-labelledby="aot-heading">
         <div class="aot-layout">
             <div>
-                <h2 id="aot-heading">Around our Table</h2>
+                <h2 class="news-heading" id="aot-heading">Around our Table</h2>
                 <p>We curate discussions that promote critical thinking and engagement. We collaborate with organizations and communities to curate thought-provoking discussions that challenge perspectives and expand thinking.</p>
                 <p><strong>Our mission</strong> is to understand best practices and methods for inspiring innovative, critical, and imaginative thinking to solve complex social issues.</p>
-                <a class="aot-link" target="_blank" rel="noopener noreferrer" href="https://app.milanote.com/1Kcpic1Ql1ZFbV/around-our-table-content-library?p=7WOV1iDR85f">Explore Discussion Database <span aria-hidden="true">↗</span></a>
+                <a class="learning-library-link aot-link" target="_blank" rel="noopener noreferrer" href="https://app.milanote.com/1Kcpic1Ql1ZFbV/around-our-table-content-library?p=7WOV1iDR85f">Explore Discussion Database <span aria-hidden="true">→</span></a>
             </div>
             <div class="aot-trailer">
                 <video id="aot-video" controls playsinline preload="none" width="1920" height="1080"
@@ -6087,7 +6054,7 @@
                     <a href="around-our-table/around-our-table.mp4">Watch the Around our Table trailer</a>
                 </video>
                 <button id="play-trailer" type="button" hidden aria-controls="aot-video" aria-label="Play Around our Table trailer, 38 seconds">
-                    <span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5v15l12-7.5z" fill="currentColor"/></svg>Watch trailer <small>0:38</small></span>
+                    <span class="learning-library-link"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 2.5v15l12-7.5z" fill="currentColor"/></svg>Watch trailer <small>0:38</small></span>
                 </button>
             </div>
         </div>
